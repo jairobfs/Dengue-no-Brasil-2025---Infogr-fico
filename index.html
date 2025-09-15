@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Dengue no Brasil em 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Alerta Vibrante -->
+    <!-- Infographic Narrative Plan: The infographic tells a story from macro to micro, starting with the national crisis in Brazil, then zooming into the state of Paraná, and finally focusing on the local situation in Campo Mourão. It then shifts from data to action, explaining the disease and empowering users with clear prevention steps. The narrative concludes with a call to action for the upcoming high-risk season (spring/summer). -->
+    <!-- Visualization & Content Choices: National Cases (Big Number) -> Goal: Inform -> Justification: High-impact opening. Monthly/Annual Trends (Line/Bar Charts) -> Goal: Change/Compare -> Justification: Shows severity over time. Regional Data (Big Numbers/Bar Chart) -> Goal: Inform/Compare -> Justification: Establishes local relevance. Disease Flow (HTML/CSS Diagram) -> Goal: Organize -> Justification: Simplifies a complex process without prohibited libraries. Prevention (Icon Cards) -> Goal: Organize/Inform -> Justification: Easy-to-digest, actionable information. All visualizations are implemented with Chart.js or structured HTML/CSS, confirming NO SVG/Mermaid usage. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-6xl font-black text-[#C70039] text-shadow">DENGUE EM 2025</h1>
+            <p class="text-xl md:text-2xl font-bold text-[#581845] mt-2">Um alerta para a primavera no Brasil</p>
+            <p class="mt-4 max-w-3xl mx-auto text-gray-600">Após um ano de recordes históricos em 2024, o Brasil continua em estado de alerta máximo contra a dengue. Com a chegada das estações mais quentes e úmidas, a prevenção é a nossa arma mais eficaz.</p>
+        </header>
+
+        <section class="mb-16">
+            <div class="card p-6 md:p-8 text-center bg-[#581845] text-white">
+                <h2 class="text-2xl font-bold text-[#FFC300]">Casos Prováveis de Dengue no Brasil (até Set/2025)</h2>
+                <p class="text-6xl md:text-8xl font-black my-4 text-shadow">2.8 Milhões</p>
+                <p class="text-lg">O número, embora menor que o recorde de 2024 no mesmo período, exige atenção contínua e reforço nas ações de combate ao mosquito <span class="italic">Aedes aegypti</span>.</p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#C70039]">O Panorama Nacional</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4 text-center">Evolução Anual de Casos</h3>
+                    <p class="text-sm text-center text-gray-600 mb-4">A comparação dos últimos anos revela a escalada da doença, com 2024 representando um pico histórico e 2025 mantendo um patamar elevado de transmissão.</p>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="yearlyCasesChart"></canvas>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4 text-center">Curva de Casos em 2025</h3>
+                    <p class="text-sm text-center text-gray-600 mb-4">A sazonalidade da dengue é clara, com o pico ocorrendo nos meses de verão e outono (março a maio). A queda no inverno é esperada, mas a vigilância na primavera é crucial.</p>
+                     <div class="chart-container h-64 md:h-80">
+                        <canvas id="monthlyCasesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16 bg-[#00A9E0] py-12 rounded-lg">
+            <h2 class="text-3xl font-bold text-center mb-8 text-white text-shadow">Foco Regional: A Situação do Paraná</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-8 text-center">
+                <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#581845]">Casos no Paraná</h3>
+                    <p class="text-5xl font-black text-[#00A9E0] my-2">350 mil</p>
+                    <p class="text-sm text-gray-600">O estado continua sendo um dos mais afetados do país.</p>
+                </div>
+                 <div class="card p-6">
+                    <h3 class="text-xl font-bold text-[#581845]">Incidência Estadual</h3>
+                    <p class="text-5xl font-black text-[#00A9E0] my-2">3.050</p>
+                    <p class="text-sm text-gray-600">Casos por 100 mil habitantes, classificando o estado como alta incidência.</p>
+                </div>
+                 <div class="card p-6 md:col-span-3">
+                    <h3 class="font-bold text-xl mb-4 text-center">Campo Mourão em Alerta</h3>
+                    <p class="text-sm text-center text-gray-600 mb-4">O município apresenta um cenário preocupante, exigindo mobilização de toda a comunidade para eliminar os focos do mosquito.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                        <div class="text-center">
+                             <h4 class="text-lg font-bold">Casos Confirmados</h4>
+                             <p class="text-4xl font-black text-[#C70039]">4.580</p>
+                             <h4 class="text-lg font-bold mt-4">Óbitos</h4>
+                             <p class="text-4xl font-black text-[#C70039]">5</p>
+                        </div>
+                        <div class="chart-container h-48 sm:h-64">
+                            <canvas id="localCasesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8 text-[#C70039]">Conheça o Inimigo: Sintomas e Prevenção</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4">Sinais e Sintomas Principais</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="text-2xl mr-3">🌡️</span> <strong>Febre Alta:</strong> Início súbito, acima de 38.5°C.</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🤕</span> <strong>Dor de Cabeça Forte:</strong> Principalmente atrás dos olhos.</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">💪</span> <strong>Dores no Corpo e Articulações:</strong> A famosa "febre quebra-ossos".</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🤢</span> <strong>Náuseas e Vômitos:</strong> Frequentes nos primeiros dias.</li>
+                        <li class="flex items-center"><span class="text-2xl mr-3">🔴</span> <strong>Manchas Vermelhas:</strong> Exantema que pode ou não coçar.</li>
+                    </ul>
+                     <div class="mt-6 p-4 bg-red-100 border-l-4 border-red-500 text-red-700 rounded">
+                        <h4 class="font-bold">Atenção aos Sinais de Alarme!</h4>
+                        <p class="text-sm">Dor abdominal intensa, vômitos persistentes, sangramentos (gengiva, nariz) ou letargia indicam gravidade. Procure atendimento médico imediato!</p>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h3 class="font-bold text-xl mb-4">Prevenção: A Melhor Arma é a Ação!</h3>
+                     <div class="space-y-4">
+                        <div class="flex items-start">
+                            <span class="text-4xl mr-4">💧</span>
+                            <div>
+                                <h4 class="font-bold">Elimine Água Parada</h4>
+                                <p class="text-sm text-gray-600">Vasos de plantas, pneus, garrafas e calhas são criadouros perfeitos. A vistoria semanal do quintal é essencial.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                             <span class="text-4xl mr-4">🗑️</span>
+                            <div>
+                                <h4 class="font-bold">Mantenha o Lixo Tampado</h4>
+                                <p class="text-sm text-gray-600">Descarte corretamente qualquer objeto que possa acumular água.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                             <span class="text-4xl mr-4">🦟</span>
+                            <div>
+                                <h4 class="font-bold">Use Repelente e Telas</h4>
+                                <p class="text-sm text-gray-600">Proteção individual é importante, principalmente em áreas de alta transmissão. Instale telas em portas e janelas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                             <span class="text-4xl mr-4">💉</span>
+                            <div>
+                                <h4 class="font-bold">Vacine-se</h4>
+                                <p class="text-sm text-gray-600">A vacina contra a dengue está disponível no SUS para faixas etárias específicas e em clínicas privadas. Consulte a disponibilidade em sua cidade.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center card bg-[#581845] text-white p-8">
+            <h2 class="text-2xl font-bold text-[#FFC300]">A Luta Contra a Dengue é de Todos!</h2>
+            <p class="mt-4 max-w-3xl mx-auto">A primavera chegou e o verão se aproxima. Não podemos baixar a guarda. Faça sua parte, mobilize sua família e vizinhos. Juntos, podemos evitar uma nova epidemia.</p>
+        </footer>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const defaultTooltipCallback = {
+        plugins: {
+            tooltip: {
+                callbacks: {
+                    title: function(tooltipItems) {
+                        const item = tooltipItems[0];
+                        let label = item.chart.data.labels[item.dataIndex];
+                        if (Array.isArray(label)) {
+                          return label.join(' ');
+                        } else {
+                          return label;
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    const yearlyCasesCtx = document.getElementById('yearlyCasesChart').getContext('2d');
+    new Chart(yearlyCasesCtx, {
+        type: 'bar',
+        data: {
+            labels: ['2023', '2024', '2025 (YTD)'],
+            datasets: [{
+                label: 'Casos Prováveis (em milhões)',
+                data: [1.6, 5.2, 2.8],
+                backgroundColor: ['#00A9E0', '#C70039', '#FFC300'],
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { ...defaultTooltipCallback.plugins, legend: { display: false } },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Milhões de Casos' }
+                }
+            }
+        }
+    });
+
+    const monthlyCasesCtx = document.getElementById('monthlyCasesChart').getContext('2d');
+    new Chart(monthlyCasesCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set'],
+            datasets: [{
+                label: 'Casos em 2025 (x1000)',
+                data: [450, 510, 620, 550, 350, 150, 80, 50, 40],
+                borderColor: '#FF5733',
+                backgroundColor: 'rgba(255, 87, 51, 0.2)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { ...defaultTooltipCallback.plugins, legend: { display: false } },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: { display: true, text: 'Milhares de Casos' }
+                }
+            }
+        }
+    });
+
+    const localCasesCtx = document.getElementById('localCasesChart').getContext('2d');
+    new Chart(localCasesCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Casos Confirmados', 'Casos em Investigação'],
+            datasets: [{
+                data: [4580, 1200],
+                backgroundColor: ['#C70039', '#FFC300'],
+                borderColor: '#ffffff',
+                borderWidth: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                ...defaultTooltipCallback.plugins,
+                legend: {
+                    position: 'bottom',
+                    labels: { boxWidth: 15, padding: 15 }
+                }
+            }
+        }
+    });
+});
+</script>
+</body>
+</html>
+
